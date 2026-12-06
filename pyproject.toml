@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "panteran"
+dynamic = ["version"]
+description = "Attack surface recon that tells you what to look at first."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+authors = [{ name = "Reqys" }]
+keywords = ["osint", "recon", "attack-surface", "security", "subdomain"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Topic :: Security",
+    "Environment :: Console",
+]
+dependencies = ["requests>=2.28"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+panteran = "panteran.cli:main"
+
+[tool.hatch.version]
+path = "src/panteran/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/panteran"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
