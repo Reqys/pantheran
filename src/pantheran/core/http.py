@@ -6,9 +6,9 @@ import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
-from panteran import __version__
+from pantheran import __version__
 
-USER_AGENT = f"panteran/{__version__}"
+USER_AGENT = f"pantheran/{__version__}"
 DEFAULT_TIMEOUT = (10, 60)  # (connect, read) seconds
 
 

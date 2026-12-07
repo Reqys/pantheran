@@ -1,8 +1,8 @@
-# Panteran
+# Pantheran
 
 Attack surface recon that tells you what to look at first.
 
-Give Panteran a domain and it collects what an attacker can learn about it
+Give Pantheran a domain and it collects what an attacker can learn about it
 from public sources, then sorts the results by what deserves your attention.
 Instead of a list of 300 subdomains, you get findings like *"these 4
 hostnames look like test environments, check whether they are reachable."*
@@ -12,17 +12,17 @@ hostnames look like test environments, check whether they are reachable."*
 ## Install
 
 ```bash
-pip install git+https://github.com/Reqys/panteran
+pip install git+https://github.com/Reqys/pantheran
 ```
 
 ## Usage
 
 ```bash
-panteran scan example.com                      # run all passive modules
-panteran scan example.com -m crtsh             # run selected modules
-panteran scan example.com --json report.json   # full report as JSON
-panteran scan example.com --jsonl findings.jsonl  # one line per finding, for SIEMs
-panteran modules                               # list modules
+pantheran scan example.com                      # run all passive modules
+pantheran scan example.com -m crtsh             # run selected modules
+pantheran scan example.com --json report.json   # full report as JSON
+pantheran scan example.com --jsonl findings.jsonl  # one line per finding, for SIEMs
+pantheran modules                               # list modules
 ```
 
 ## Modules
@@ -54,7 +54,7 @@ JSON output and SIEM rules all work the same way for every module:
 
 ## Responsible use
 
-Use Panteran only on domains you own or are authorized to assess, such as
+Use Pantheran only on domains you own or are authorized to assess, such as
 your organization's assets or a bug bounty program's scope. Passive modules
 read public data, but publishing results about someone else's
 infrastructure can still cause harm.

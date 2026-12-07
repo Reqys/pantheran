@@ -12,9 +12,9 @@ from __future__ import annotations
 import re
 from typing import Any, Iterable
 
-from panteran.core.http import DEFAULT_TIMEOUT, make_session
-from panteran.core.models import Finding, ScanContext, Severity
-from panteran.core.module import Module
+from pantheran.core.http import DEFAULT_TIMEOUT, make_session
+from pantheran.core.models import Finding, ScanContext, Severity
+from pantheran.core.module import Module
 
 CRTSH_URL = "https://crt.sh/"
 HOSTNAME_RE = re.compile(r"^[a-z0-9_]([a-z0-9_-]*[a-z0-9_])?(\.[a-z0-9_]([a-z0-9_-]*[a-z0-9_])?)*$")

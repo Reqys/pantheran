@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from panteran.core.module import Module
-from panteran.modules.crtsh import CrtShModule
+from pantheran.core.module import Module
+from pantheran.modules.crtsh import CrtShModule
 
 MODULES: dict[str, type[Module]] = {
     cls.name: cls

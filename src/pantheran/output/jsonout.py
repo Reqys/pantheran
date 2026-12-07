@@ -10,13 +10,13 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from panteran import __version__
-from panteran.core.models import Finding, ScanContext, utc_now
+from pantheran import __version__
+from pantheran.core.models import Finding, ScanContext, utc_now
 
 
 def build_report(ctx: ScanContext, findings: list[Finding], modules: list[str]) -> dict:
     return {
-        "tool": "panteran",
+        "tool": "pantheran",
         "version": __version__,
         "domain": ctx.domain,
         "started": ctx.started,
@@ -35,5 +35,5 @@ def write_report(path: str | Path, report: dict) -> None:
 def append_jsonl(path: str | Path, findings: list[Finding]) -> None:
     with Path(path).open("a", encoding="utf-8") as fh:
         for f in findings:
-            line = {"tool": "panteran", **f.to_dict()}
+            line = {"tool": "pantheran", **f.to_dict()}
             fh.write(json.dumps(line, ensure_ascii=False) + "\n")

@@ -2,10 +2,10 @@ import argparse
 
 import pytest
 
-from panteran.cli import normalize_domain
-from panteran.core.models import Finding, ScanContext, Severity
-from panteran.core.module import Module
-from panteran.core.runner import run_scan
+from pantheran.cli import normalize_domain
+from pantheran.core.models import Finding, ScanContext, Severity
+from pantheran.core.module import Module
+from pantheran.core.runner import run_scan
 
 
 @pytest.mark.parametrize(

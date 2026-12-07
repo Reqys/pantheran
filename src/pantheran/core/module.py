@@ -4,13 +4,13 @@ from __future__ import annotations
 
 from typing import Any
 
-from panteran.core.models import Finding, ScanContext, Severity
+from pantheran.core.models import Finding, ScanContext, Severity
 
 
 class Module:
-    #: Short id used on the command line, e.g. ``panteran scan x.com -m crtsh``.
+    #: Short id used on the command line, e.g. ``pantheran scan x.com -m crtsh``.
     name: str = ""
-    #: One line shown by ``panteran modules``.
+    #: One line shown by ``pantheran modules``.
     description: str = ""
     #: Passive modules never send traffic to the target itself.
     passive: bool = True

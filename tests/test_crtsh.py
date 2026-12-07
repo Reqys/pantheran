@@ -1,5 +1,5 @@
-from panteran.core.models import ScanContext, Severity
-from panteran.modules.crtsh import CrtShModule, flag_hosts, name_tokens, parse_entries, NON_PRODUCTION
+from pantheran.core.models import ScanContext, Severity
+from pantheran.modules.crtsh import CrtShModule, flag_hosts, name_tokens, parse_entries, NON_PRODUCTION
 
 ENTRIES = [
     {"name_value": "example.com\nwww.example.com"},

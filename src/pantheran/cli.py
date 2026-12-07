@@ -1,4 +1,4 @@
-"""Command line interface: ``panteran scan <domain>`` and ``panteran modules``."""
+"""Command line interface: ``pantheran scan <domain>`` and ``pantheran modules``."""
 
 from __future__ import annotations
 
@@ -7,12 +7,12 @@ import re
 import sys
 from urllib.parse import urlsplit
 
-from panteran import __version__
-from panteran.core.models import ScanContext
-from panteran.core.runner import run_scan
-from panteran.modules import MODULES, load_modules
-from panteran.output.console import ConsoleReporter, use_color
-from panteran.output.jsonout import append_jsonl, build_report, write_report
+from pantheran import __version__
+from pantheran.core.models import ScanContext
+from pantheran.core.runner import run_scan
+from pantheran.modules import MODULES, load_modules
+from pantheran.output.console import ConsoleReporter, use_color
+from pantheran.output.jsonout import append_jsonl, build_report, write_report
 
 DOMAIN_RE = re.compile(r"^(?=.{1,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$")
 
@@ -34,17 +34,17 @@ def normalize_domain(value: str) -> str:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="panteran",
+        prog="pantheran",
         description="Attack surface recon that tells you what to look at first.",
     )
-    parser.add_argument("--version", action="version", version=f"panteran {__version__}")
+    parser.add_argument("--version", action="version", version=f"pantheran {__version__}")
     sub = parser.add_subparsers(dest="command", required=True)
 
     scan = sub.add_parser("scan", help="scan a domain")
     scan.add_argument("domain", type=normalize_domain, help="target domain, e.g. example.com")
     scan.add_argument(
         "-m", "--modules",
-        help="comma-separated modules to run (default: all passive). See 'panteran modules'.",
+        help="comma-separated modules to run (default: all passive). See 'pantheran modules'.",
     )
     scan.add_argument("--json", metavar="PATH", help="write the full report as JSON")
     scan.add_argument("--jsonl", metavar="PATH", help="append one JSON line per finding (for SIEMs)")
@@ -67,7 +67,7 @@ def cmd_scan(args: argparse.Namespace) -> int:
     try:
         modules = load_modules(names)
     except ValueError as exc:
-        print(f"panteran: {exc}", file=sys.stderr)
+        print(f"pantheran: {exc}", file=sys.stderr)
         return 2
 
     reporter = ConsoleReporter(color=use_color(sys.stdout, args.no_color), quiet=args.quiet)

@@ -6,7 +6,7 @@ import os
 import sys
 from typing import Any, TextIO
 
-from panteran.core.models import Finding, ScanContext, Severity
+from pantheran.core.models import Finding, ScanContext, Severity
 
 COLORS = {
     Severity.CRITICAL: "\033[1;97;41m",
@@ -69,7 +69,7 @@ class ConsoleReporter:
     # report ---------------------------------------------------------------
     def report(self, ctx: ScanContext, findings: list[Finding]) -> None:
         self.write()
-        self.write(self._c(BOLD, f"Panteran report for {ctx.domain}"))
+        self.write(self._c(BOLD, f"Pantheran report for {ctx.domain}"))
         counts = {s: sum(f.severity is s for f in findings) for s in Severity}
         self.write("  " + "  ".join(f"{s.value}: {n}" for s, n in counts.items()))
         self.write()

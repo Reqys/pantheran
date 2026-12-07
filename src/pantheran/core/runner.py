@@ -5,8 +5,8 @@ from __future__ import annotations
 import time
 from typing import Any, Callable, Iterable, Optional
 
-from panteran.core.models import Finding, ScanContext
-from panteran.core.module import Module
+from pantheran.core.models import Finding, ScanContext
+from pantheran.core.module import Module
 
 #: Called as on_event(event, module, detail) with event "start", "done" or "error".
 EventHook = Callable[[str, Module, Any], None]

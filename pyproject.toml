@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "panteran"
+name = "pantheran"
 dynamic = ["version"]
 description = "Attack surface recon that tells you what to look at first."
 readme = "README.md"
@@ -23,13 +23,13 @@ dependencies = ["requests>=2.28"]
 dev = ["pytest>=7"]
 
 [project.scripts]
-panteran = "panteran.cli:main"
+pantheran = "pantheran.cli:main"
 
 [tool.hatch.version]
-path = "src/panteran/__init__.py"
+path = "src/pantheran/__init__.py"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/panteran"]
+packages = ["src/pantheran"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
